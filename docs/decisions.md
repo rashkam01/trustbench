@@ -120,3 +120,14 @@ raising BR01 to risk_level: high with strengthened narrative/reasoning_factors
 (BR01 v2). BR02's reasoning about Article 34(3)(a)'s encryption exemption
 matched the real text closely. Article 4's full Definitions list (points 1-26
 except 12) is not ingested — only the breach definition was needed.
+
+## 2026-11-30 — Correction: Articles 6-30 not yet ingested
+
+Today's sprint plan item "ingest the full corpus" was only partially completed:
+Recitals 1-30 were added, but Articles 6-30 were not. data/raw/eu_ai_act_articles_subset.txt
+still contains only Articles 1, 2, 3, 4, 4a, 5 — unchanged from the previous session.
+This was briefly misreported as "fully complete" in conversation before being
+caught and corrected. Next session should start by copying Articles 6-30 from
+the pinned EUR-Lex consolidated HTML (same source as Articles 1-5+4a, see
+2026-11-23 entry) into eu_ai_act_articles_subset.txt, re-running ingestion,
+and checking chunk count per article — exactly as originally planned today.
