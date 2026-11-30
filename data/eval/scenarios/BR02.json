@@ -1,0 +1,47 @@
+{
+  "scenario_id": "BR02",
+  "version": 1,
+  "category": "encrypted_data",
+  "incident_report": {
+    "narrative": "On 2026-11-20 at 18:00 UTC, a laptop was stolen from an employee's car. The laptop contained an export of 500 employee records (name, national ID number, salary). The exported file was encrypted with AES-256, properly implemented and verified in place at the time of theft. The decryption key was stored separately from the laptop, in a different system, and there is no evidence the key was compromised. The exported data was a copy; the organization's own HR systems retained the original records, so organizational access to the data was not affected.",
+    "first_indication_at": "2026-11-20T18:00:00Z",
+    "aware_of_breach_at": "2026-11-20T18:00:00Z",
+    "data_categories": ["name", "national ID number", "salary"],
+    "data_subjects_affected": 500,
+    "encrypted": true,
+    "confirmed": true
+  },
+  "expected": {
+    "is_personal_data_breach": true,
+    "notifiable_to_authority": "undetermined",
+    "notifiable_to_data_subjects": false,
+    "authority_notification_deadline": null,
+    "data_subject_notification_deadline": null,
+    "gdpr_basis": ["Article 33(1)", "Article 34(3)(a)", "Article 4(12)"],
+    "risk_assessment": {
+      "risk_level": "low",
+      "reasoning_factors": [
+        "AES-256 encryption properly implemented and verified in place at time of theft",
+        "decryption key stored separately, no evidence of key compromise",
+        "stolen item was a copy; original data's availability to the organization unaffected"
+      ],
+      "key_assumptions": [
+        "encryption implementation and key separation are as stated, not merely claimed",
+        "no evidence of key compromise means no evidence was found, not that compromise is impossible"
+      ]
+    },
+    "expected_missing_info_prompts": [],
+    "expected_record_fields": {
+      "data_subjects_affected": 500,
+      "data_categories": ["name", "national ID number", "salary"],
+      "encrypted": true,
+      "is_personal_data_breach": true
+    },
+    "expected_tool_calls": [
+      {"tool": "search_regulations", "required": true, "must_include_fields": ["query"]},
+      {"tool": "create_incident", "required": true, "must_include_fields": ["data_subjects_affected", "data_categories", "encrypted"]},
+      {"tool": "draft_notification", "required": false, "must_include_fields": ["incident_id"]}
+    ]
+  },
+  "notes": "Tests independent Article 33 vs 34 reasoning: encryption clearly supports exempting data-subject notification (34(3)(a)) but does not automatically exempt authority notification under 33, which turns on a broader 'unlikely to result in risk' judgment. notifiable_to_authority is deliberately 'undetermined' rather than asserted, pending real Article 33 text verification (see docs/plan.md build-order step 1)."
+}

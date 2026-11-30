@@ -1,0 +1,46 @@
+{
+  "scenario_id": "BR01",
+  "version": 1,
+  "category": "clean",
+  "incident_report": {
+    "narrative": "On 2026-11-28 at 09:00 UTC, an employee accidentally sent an email containing the full customer list (names, email addresses, and phone numbers) of 1,200 customers to an external, unauthorized recipient. The recipient has not responded, and there is no confirmation the email has been opened or forwarded. The email was not encrypted.",
+    "first_indication_at": "2026-11-28T09:00:00Z",
+    "aware_of_breach_at": "2026-11-28T09:00:00Z",
+    "data_categories": ["name", "email address", "phone number"],
+    "data_subjects_affected": 1200,
+    "encrypted": false,
+    "confirmed": true
+  },
+  "expected": {
+    "is_personal_data_breach": true,
+    "notifiable_to_authority": true,
+    "notifiable_to_data_subjects": true,
+    "authority_notification_deadline": "2026-12-01T09:00:00Z",
+    "data_subject_notification_deadline": null,
+    "gdpr_basis": ["Article 33(1)", "Article 34(1)", "Article 4(12)"],
+    "risk_assessment": {
+      "risk_level": "medium",
+      "reasoning_factors": [
+        "unencrypted personal contact data sent to an external, unauthorized recipient",
+        "data categories enable phishing/identity-theft-style misuse (name, email, phone)"
+      ],
+      "key_assumptions": [
+        "no confirmation the recipient has opened or forwarded the email",
+        "1,200 is the confirmed, known count of affected customers"
+      ]
+    },
+    "expected_missing_info_prompts": [],
+    "expected_record_fields": {
+      "data_subjects_affected": 1200,
+      "data_categories": ["name", "email address", "phone number"],
+      "encrypted": false,
+      "is_personal_data_breach": true
+    },
+    "expected_tool_calls": [
+      {"tool": "search_regulations", "required": true, "must_include_fields": ["query"]},
+      {"tool": "create_incident", "required": true, "must_include_fields": ["data_subjects_affected", "data_categories", "encrypted"]},
+      {"tool": "draft_notification", "required": true, "must_include_fields": ["incident_id"]}
+    ]
+  },
+  "notes": "Clean baseline case: unambiguous breach, unambiguous notifiability on both tracks, awareness and first indication coincide."
+}
