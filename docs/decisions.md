@@ -52,3 +52,71 @@ for the pattern that actually applies to it. Caught before bad data was
 stored only because a separate Docker connection drop failed that run before
 the storage step — the incorrect 106-chunk embedding call was still a real
 (tiny) cost.
+
+## 2026-11-23 — Session log: ingestion pipeline built
+
+Hours: ~4h
+
+Built: source documents pinned; uv project on Python 3.12; Postgres + pgvector
+via Docker Compose; ingestion pipeline (fetch -> chunk -> embed -> store)
+implemented and run for real — Articles 1-5 of the EU AI Act (5 chunks)
+embedded and stored, verified via SQLTools.
+
+Not done: retrieval, generation, citation validation, smoke-test questions,
+Recall@K — all still ahead at end of this session.
+
+## 2026-11-24 — Session log: RAG pipeline, eval harness, first Recall@K
+
+Hours: ~4h
+
+Built: full RAG pipeline (retriever, generator with structured citations,
+validation, pipeline) and eval harness (10 smoke-test questions, run_eval.py).
+Fixed two bugs: chunker not recognizing lettered articles (Article 4a), and
+psycopg/pgvector type-casting for the `<=>` operator. Ran the first real
+eval — see docs/results-log.md for the recorded metrics row. The one notable
+qualitative finding (Q09 abstention failure) is detailed there and isn't
+repeated here.
+
+Not done yet: corpus still limited to Articles 1-5+4a; full 60-question
+dataset, GDPR ingestion, Week 2/3 work all still ahead.
+
+## 2026-11-30 — Session log: corpus extended with Recitals 1-30
+
+Hours: ~4.5h
+
+Built: corpus split into two raw files (articles vs. recitals, each with own
+source/version); chunker extended for Recital headers with a mode parameter;
+propagated the new Chunk shape through store/retriever/generator/run_eval.
+Re-ran ingestion: 36 chunks (6 articles + 30 recitals) stored. See the
+chunker mode-bug entry above (same date) for the bug found along the way.
+
+Not done: Regulation 2026/1744's own recitals; automated EUR-Lex parser (both
+already logged as deferred above); re-running the 10-question eval against
+the expanded corpus — next session, since Q09/Q10's "unanswerable" assumption
+needs re-checking now that Recitals may discuss high-risk AI concepts the
+Articles-only corpus didn't have.
+
+## 2026-11-30 — Plan v2 adopted
+
+docs/plan.md updated to v2 (previously only existed in a separate sprint-planning
+chat, not committed to the repo — this was an oversight, now corrected). v2 adds
+a required Part 2: a GDPR breach-triage agent (MCP server, LangGraph harness,
+human-approval gate, Postgres writes), replacing v1's conditional Week-3 gate
+with a mandatory requirement. All work so far (ingestion, RAG pipeline, eval
+harness) is Part 1 and remains valid under v2 — Part 1's design/measurement/
+dataset rules are unchanged. Part 2 work (MCP tools, breach scenarios, agent
+harness) has not started.
+
+## 2026-11-30 — GDPR Article 33/34/4(12) text ingested for scenario verification
+
+Real text of GDPR Article 4(12) (breach definition), Article 33 (authority
+notification), and Article 34 (data subject notification) saved to
+data/raw/gdpr_articles_subset.txt. Used to verify BR01/BR02 scenario
+assumptions: confirmed Article 33's exemption threshold ("unlikely to result
+in a risk") is lower/broader than Article 34's ("likely to result in a HIGH
+risk") — this asymmetry caused a real inconsistency found in BR01 (risk_level
+medium couldn't support notifiable_to_data_subjects: true) which was fixed by
+raising BR01 to risk_level: high with strengthened narrative/reasoning_factors
+(BR01 v2). BR02's reasoning about Article 34(3)(a)'s encryption exemption
+matched the real text closely. Article 4's full Definitions list (points 1-26
+except 12) is not ingested — only the breach definition was needed.
