@@ -1,4 +1,4 @@
-# TrustBench: project plan (public-safe), v2
+# TrustBench: project plan 
 
 ## What this is
 An evaluation project and toolkit for RAG and agentic systems, in two parts:
