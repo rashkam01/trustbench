@@ -61,7 +61,12 @@ def upsert_chunks(conn: psycopg.Connection, doc_id: str, chunks: list[Chunk], em
     with conn.cursor() as cur:
         for chunk, embedding in zip(chunks, embeddings):
             chunk_id = f"{doc_id}:{chunk.chunk_index:04d}"
-            metadata = Jsonb({"article": chunk.article, "title": chunk.title})
+            metadata = Jsonb({
+                "kind": chunk.kind,
+                "label": chunk.label,
+                "title": chunk.title,
+                "source": chunk.source,
+            })
             cur.execute(
                 """
                 INSERT INTO chunks (id, doc_id, chunk_index, text, embedding, metadata)

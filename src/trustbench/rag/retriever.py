@@ -9,8 +9,10 @@ from trustbench.ingest.store import get_connection
 class RetrievedChunk:
     chunk_id: str
     text: str
-    article: str
+    kind: str
+    label: str
     title: str
+    source: str
     distance: float
 
 
@@ -40,8 +42,10 @@ class PgVectorRetriever:
             RetrievedChunk(
                 chunk_id=row[0],
                 text=row[1],
-                article=row[2]["article"],
+                kind=row[2]["kind"],
+                label=row[2]["label"],
                 title=row[2]["title"],
+                source=row[2]["source"],
                 distance=row[3],
             )
             for row in rows

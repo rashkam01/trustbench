@@ -29,7 +29,7 @@ def load_cases() -> list[EvalCase]:
 
 def run_case(pipeline: RAGPipeline, case: EvalCase) -> EvalResult:
     result = pipeline.answer(case.question)
-    retrieved_articles = [chunk.article for chunk in result.retrieved]
+    retrieved_articles = [chunk.label for chunk in result.retrieved]
 
     recall_hit = None
     if case.answerable:

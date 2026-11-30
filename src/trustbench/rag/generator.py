@@ -46,7 +46,7 @@ Rules:
 class OpenAIGenerator:
     def generate(self, question: str, passages: list[RetrievedChunk]) -> GenerationResult:
         context = "\n\n".join(
-            f"[chunk_id: {p.chunk_id}] ({p.article} - {p.title})\n{p.text}"
+            f"[chunk_id: {p.chunk_id}] ({p.label}, source: {p.source})\n{p.text}"
             for p in passages
         )
         user_prompt = f"Passages:\n{context}\n\nQuestion: {question}"
