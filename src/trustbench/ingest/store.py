@@ -81,5 +81,3 @@ def upsert_chunks(conn: psycopg.Connection, doc_id: str, chunks: list[Chunk], em
     conn.commit()
 
 
-def get_connection() -> psycopg.Connection:
-    return psycopg.connect(settings.database_url)

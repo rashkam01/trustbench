@@ -131,3 +131,28 @@ caught and corrected. Next session should start by copying Articles 6-30 from
 the pinned EUR-Lex consolidated HTML (same source as Articles 1-5+4a, see
 2026-11-23 entry) into eu_ai_act_articles_subset.txt, re-running ingestion,
 and checking chunk count per article — exactly as originally planned today.
+
+## 2026-12-02 — Articles 6-30 ingested; corpus now Articles 1-30(+4a) and Recitals 1-30
+
+Completed the item deferred from 2026-11-30 above: Articles 6-30 copied from
+the same pinned EUR-Lex consolidated source used for Articles 1-5+4a (see
+2026-11-23 entry) into data/raw/eu_ai_act_articles_subset.txt. Re-ran
+ingestion (run_ingest.py always re-processes both the articles and recitals
+files in full — there is no incremental/selective mode).
+
+Result, verified directly against the database (not just the ingestion
+script's own printed summary): 61 chunks total for doc_id
+eu_ai_act_2024_1689 — 31 article chunks (Articles 1-30, including 4a) and 30
+recital chunks (Recitals 1-30), chunk_index 0-60 contiguous with no gaps and
+no duplicates. No chunker mode-bug or count mismatch this time.
+
+Found and fixed a latent bug while verifying: src/trustbench/ingest/store.py
+defined get_connection() twice; the second definition (no register_vector()
+call) silently shadowed the first. Removed the duplicate, keeping the
+vector-aware version. Re-ran ingestion afterward to confirm no regression.
+
+Not done yet: re-running the 10-question eval against this expanded corpus
+(still pending from 2026-11-30 — Q09/Q10's "unanswerable" labels still need
+re-checking); full GDPR corpus ingestion (still only the 3-article Art.
+4(12)/33/34 excerpt); the full 60-question dataset; the remaining ~18 breach
+scenarios; MCP tool contracts.
